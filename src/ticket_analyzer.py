@@ -69,28 +69,12 @@ class TicketAnalyzer:
             documents = self._agent.retrieve_relevant_documents()
             show_timer(start_time)
 
-            """
-            if len(documents) == 0:
-                log_chat_transcript(
-                    "🎟️ TICKET_ANALYZER",
-                    "🚨 ERROR: No retrieved documents found. 🚨",
-                )
-                return ""
-            else:
-                log_chat_transcript(
-                    "🎟️ TICKET_ANALYZER",
-                    {
-                        "message": (
-                            f"Retrieved Document Count: {len(documents)}."
-                        ),
-                        "documents": documents,
-                    },
-                )
-            """
-
             # Run groundness on the retrieved documents
             start_time = start_timer()
             grounding_results = self._agent.groundness(documents)
+            log_chat_transcript(
+                "🎟️ TICKET_ANALYZER", f"Grounding Results: {grounding_results}"
+            )
             # self._agent.evaluate_groundness(grounding_results)
             show_timer(start_time)
 

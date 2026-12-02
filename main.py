@@ -5,19 +5,24 @@
 |                       HACKERRANK ORCHESTRATE CHALLENGE                    |
 +---------------------------------------------------------------------------+
 
-Builds a terminal-based support triage agent that can handle support tickets across three ecosystems:
-HackerRank, Claude, Visa Support
+Builds a terminal-based support triage agent that can handle support tickets
+across three ecosystems: HackerRank, Claude, Visa Support
 
-Companies receive thousands of customer support tickets daily. Human support agents waste time answering
-simple repetitive questions (like "How do I reset my password?") while urgent issues (like fraud, security
-vulnerabilities, or account locks) sit in long queues.
+Companies receive thousands of customer support tickets daily. Human support
+agents waste time answering
+simple repetitive questions (like "How do I reset my password?") while urgent
+issues (like fraud, security vulnerabilities, or account locks) sit in long
+queues.
 
-This project builds an automated AI agent that acts as a first responder. It automatically reads incoming
-customer messages, checks official internal documentation, answers simple questions safely, and escalates
-complex or risky situations to a human team.
+This project builds an automated AI agent that acts as a first responder. It
+automatically reads incoming ustomer messages, checks official internal
+documentation, answers simple questions safely, and escalates complex or risky
+situations to a human team.
 
-@link https://www.hackerrank.com/contests/hackerrank-orchestrate-august26/challenges/message-notification-router
-Clone Repo - @link https://github.com/interviewstreet/hackerrank-orchestrate-august26
+Source
+https://www.hackerrank.com/contests/hackerrank-orchestrate-august26/challenges/message-notification-router
+Clone Repo
+https://github.com/interviewstreet/hackerrank-orchestrate-august26
 """
 
 __author__ = "Jason Monroe (jason@jasonmonroe.com)"
@@ -108,7 +113,6 @@ if __name__ == "__main__":
         os.remove(CHAT_TRANSCRIPT_FILE)
 
     show_banner(APP_NAME)
-    log_chat_transcript("MAIN", f"\n-----  🖥️ {APP_NAME} 🖥️  -----")
 
     prog_start_time = start_timer()
     run_id = gen_run_id()
@@ -119,7 +123,6 @@ if __name__ == "__main__":
     args = parse_args(sys.argv[1:])
 
     # Start Chat Transcript Logging
-    log_chat_transcript("MAIN", f"Initialized pipeline with arguments: {args}")
     result = run_main_pipeline(args)
 
     if result:
